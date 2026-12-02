@@ -1,0 +1,2 @@
+# Store the CSV byte-for-byte (no line-ending conversion)
+*.csv -text
