@@ -35,6 +35,7 @@ Some results from the paper, all reproduced by the notebooks:
 |------|----------|
 | `data/hnp_clean.csv` | Cleaned dataset used by the notebooks |
 | `notebooks/` | Jupyter notebooks: one that repeats the data cleaning in Python and five that compute the statistics reported in the paper (see below) |
+| `figures/` | The three EDA figures (PNG, 300 dpi), saved by notebook 01 |
 | `code/hnp.py` | Small helper module the notebooks import (indicator names, loads the CSV, reshapes it, pairs two years) |
 | `requirements.txt` | Python packages needed to run the notebooks |
 
@@ -78,7 +79,7 @@ The notebook's output has the same 21,467 rows and 217 countries as the file in 
 | Notebook | Covers | Paper section |
 |----------|--------|---------------|
 | `00_clean_data.ipynb` | Python version of the data cleaning (the paper used Tableau Prep) | V.b |
-| `01_data_overview.ipynb` | Size and keys of the dataset, descriptive statistics, reporting coverage | V.c |
+| `01_data_overview.ipynb` | Size and keys of the dataset, descriptive statistics, reporting coverage, and the three EDA figures | V.c |
 | `02_rq1_trends.ipynb` | RQ1: change from 2000 to 2015 in each indicator, population-weighted averages | VI.a |
 | `03_rq2_inequality.ipynb` | RQ2: spread of under-five mortality, mortality bands, SDG thresholds | VI.b |
 | `04_rq3_spending.ipynb` | RQ3: health spending vs. outcomes in 2014, log fit and residuals | VI.c |
