@@ -5,3 +5,4 @@ kagglehub
 notebook
 ipykernel
 ipywidgets
+matplotlib
