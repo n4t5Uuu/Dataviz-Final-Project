@@ -1,0 +1,7 @@
+pandas
+numpy
+scipy
+kagglehub
+notebook
+ipykernel
+ipywidgets
