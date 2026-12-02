@@ -34,7 +34,7 @@ Some results from the paper, all reproduced by the notebooks:
 | Path | Contents |
 |------|----------|
 | `data/hnp_clean.csv` | Cleaned dataset used by the notebooks |
-| `notebooks/` | Jupyter notebooks: one that cleans the raw data and five that compute the statistics reported in the paper (see below) |
+| `notebooks/` | Jupyter notebooks: one that repeats the data cleaning in Python and five that compute the statistics reported in the paper (see below) |
 | `code/hnp.py` | Small helper module the notebooks import (indicator names, loads the CSV, reshapes it, pairs two years) |
 | `requirements.txt` | Python packages needed to run the notebooks |
 
@@ -62,7 +62,7 @@ Missing values are left blank, not imputed or filled in. Because the file is in 
 
 ### Data cleaning
 
-`notebooks/00_clean_data.ipynb` downloads the raw data from Kaggle with `kagglehub` (internet needed), cleans it and saves `data/hnp_clean.csv`:
+The cleaned file used in the paper was prepared in Tableau Prep (paper, Section V.b). `notebooks/00_clean_data.ipynb` repeats the same steps in Python, so the cleaning can be reproduced without Tableau Prep. It downloads the raw data from Kaggle with `kagglehub` (internet needed) and saves `data/hnp_clean.csv`:
 
 1. Drops the empty trailing column.
 2. Keeps the seven indicators above.
@@ -71,18 +71,20 @@ Missing values are left blank, not imputed or filled in. Because the file is in 
 5. Drops records with no value. Nothing is imputed.
 6. Checks for duplicate country-indicator-year keys and saves the file.
 
+The notebook's output has the same 21,467 rows and 217 countries as the file in `data/`, and the values agree to about 1e-9 (the Tableau Prep file is rounded slightly differently). Running the notebook overwrites `data/hnp_clean.csv`.
+
 ## Notebooks
 
 | Notebook | Covers | Paper section |
 |----------|--------|---------------|
-| `00_clean_data.ipynb` | Cleans the raw World Bank data into `data/hnp_clean.csv` | V.b |
+| `00_clean_data.ipynb` | Python version of the data cleaning (the paper used Tableau Prep) | V.b |
 | `01_data_overview.ipynb` | Size and keys of the dataset, descriptive statistics, reporting coverage | V.c |
 | `02_rq1_trends.ipynb` | RQ1: change from 2000 to 2015 in each indicator, population-weighted averages | VI.a |
 | `03_rq2_inequality.ipynb` | RQ2: spread of under-five mortality, mortality bands, SDG thresholds | VI.b |
 | `04_rq3_spending.ipynb` | RQ3: health spending vs. outcomes in 2014, log fit and residuals | VI.c |
 | `05_rq4_measles.ipynb` | RQ4: measles coverage vs. under-five mortality, partial correlation | VI.d |
 
-Notebooks 01 to 05 read `data/hnp_clean.csv`. Notebook 00 creates it. The saved outputs are included, so you can read the results on GitHub without running anything.
+Notebooks 01 to 05 read `data/hnp_clean.csv`. Notebook 00 can recreate it. The saved outputs are included, so you can read the results on GitHub without running anything.
 
 ## How to reproduce the statistics
 
@@ -111,22 +113,24 @@ You need Python 3 and Git.
    pip install -r requirements.txt
    ```
 
-4. Run the notebooks. Either open them in Jupyter:
+4. Run the analysis notebooks (01 to 05). Either open them in Jupyter:
 
    ```
    jupyter notebook notebooks/
    ```
 
-   or run all of them from the command line:
+   or run them from the command line:
 
    ```
    cd notebooks
-   jupyter nbconvert --to notebook --execute --inplace *.ipynb
+   jupyter nbconvert --to notebook --execute --inplace 0[1-5]*.ipynb
    ```
 
    In VS Code, open a notebook and select the `.venv` kernel.
 
-The notebooks read `data/hnp_clean.csv` through `code/hnp.py`. Keep the folder layout as it is. To skip the cleaning step, run only notebooks 01 to 05 (`jupyter nbconvert --to notebook --execute --inplace 0[1-5]*.ipynb`).
+5. Optional: to recreate `data/hnp_clean.csv` from the raw Kaggle data, run notebook 00 first (`jupyter nbconvert --to notebook --execute --inplace 00_clean_data.ipynb`). This overwrites the file in `data/`.
+
+The notebooks read `data/hnp_clean.csv` through `code/hnp.py`. Keep the folder layout as it is.
 
 Some figures you should see:
 
