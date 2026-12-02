@@ -1,0 +1,16 @@
+Indicator X,Indicator Y,Spearman rho,n countries
+Health spending,Life expectancy,0.8601279015643655,181
+Health spending,Infant mortality,-0.8692424886383455,190
+Health spending,Under-five mortality,-0.8736418702370972,190
+Health spending,Maternal mortality,-0.8508998105540595,179
+Health spending,Measles immunization,0.4607642859956185,190
+Life expectancy,Infant mortality,-0.9384097253417042,184
+Life expectancy,Under-five mortality,-0.9417529172497563,184
+Life expectancy,Maternal mortality,-0.8907466243275185,183
+Life expectancy,Measles immunization,0.5446839856384073,183
+Infant mortality,Under-five mortality,0.9984821731967788,193
+Infant mortality,Maternal mortality,0.9320254637801322,182
+Infant mortality,Measles immunization,-0.5213764571847656,192
+Under-five mortality,Maternal mortality,0.9373986277017862,182
+Under-five mortality,Measles immunization,-0.5215409220661955,192
+Maternal mortality,Measles immunization,-0.5557969829730807,181
